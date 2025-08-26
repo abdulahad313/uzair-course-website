@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Learn with Uzair Mansuri</title>
+  <style>
+    /* ---- Reset & base ---- */
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;background:#f4f6f8;color:#1f2937;scroll-behavior:smooth}
+    a{color:inherit;text-decoration:none}
+
+    /* ---- Hero ---- */
+    .hero{
+      position:relative;
+      height:88vh;
+      min-height:520px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      color:#fff;
+      overflow:hidden;
+      background: url('poster.jpg') center/cover no-repeat;
+    }
+    .hero::after{
+      content:"";
+      position:absolute;inset:0;background:linear-gradient(180deg, rgba(2,6,23,0.55), rgba(2,6,23,0.45));
+    }
+    .hero-inner{position:relative;z-index:2;max-width:1100px;padding:20px}
+    .profile{
+      width:150px;height:150px;border-radius:50%;border:6px solid rgba(255,215,0,0.95);
+      overflow:hidden;margin:0 auto 18px;box-shadow:0 10px 30px rgba(2,6,23,0.6);
+      transform:translateY(0);transition:transform .35s;
+    }
+    .profile img{width:100%;height:100%;object-fit:cover;display:block}
+    .profile:hover{transform:translateY(-6px) scale(1.04)}
+    .title{font-size:2.6rem;line-height:1.02;margin:8px 0 10px;font-weight:800;color:#ffd54a;text-shadow:1px 3px 20px rgba(0,0,0,0.6)}
+    .subtitle{max-width:840px;margin:0 auto 18px;color:rgba(255,255,255,0.92);font-size:1.05rem}
+    .cta-row{display:flex;gap:12px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+    .btn{background:#ffd54a;color:#071016;padding:12px 18px;border-radius:12px;border:0;font-weight:700;cursor:pointer;box-shadow:0 8px 22px rgba(15,23,42,0.35)}
+    .btn.secondary{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.18)}
+
+    /* typing animation */
+    .typing{display:inline-block;white-space:nowrap;overflow:hidden;border-right:3px solid rgba(255,255,255,0.9);font-weight:800}
+    @keyframes typing { from { width: 0 } to { width: 100% } }
+    @keyframes blink { 50% { border-color: transparent } }
+
+    .typing.animate{width:28ch;animation:typing 3.2s steps(28,end) 1s 1 normal both, blink .8s step-end infinite}
+
+    /* subtle moving gradient overlay (premium feel) */
+    .hero-gradient{
+      position:absolute;inset:-40%;background:radial-gradient(circle at 10% 10%, rgba(255,215,64,0.08), transparent 6%),
+      radial-gradient(circle at 90% 80%, rgba(0,255,255,0.03), transparent 8%);
+      transform:rotate(0deg);
+      animation: drift 14s linear infinite;
+      z-index:1;mix-blend-mode:overlay;pointer-events:none;
+    }
+    @keyframes drift{ from{transform:translateY(0) rotate(0)} to{transform:translateY(-30px) rotate(8deg)} }
+
+    /* ---- Main content ---- */
+    .wrapper{max-width:980px;margin:-80px auto 60px;padding:0 20px}
+    .card{background:#fff;border-radius:16px;box-shadow:0 18px 40px rgba(15,23,42,0.08);overflow:hidden}
+    .card-grid{display:grid;grid-template-columns:1fr 380px;gap:24px;padding:28px}
+    @media(max-width:920px){ .card-grid{grid-template-columns:1fr; padding:20px} .wrapper{margin-top:20px} }
+
+    /* left column (info + fees) */
+    .info h2{margin:4px 0 10px;font-size:1.6rem;color:#0f1724}
+    .lead{color:#475569;margin-bottom:14px}
+    .features{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+    .feature{background:#f8fafc;padding:12px;border-radius:10px;border:1px solid #eef2f7;min-width:170px}
+
+    /* fees box */
+    .fees-box{margin-top:18px;padding:14px;background:linear-gradient(180deg,#fff,#fbfbfd);border-radius:12px;border:1px solid #eef2f7}
+    .fees-row{display:flex;justify-content:space-between;align-items:center;margin:8px 0}
+    .fees-amount{font-weight:800;color:#b45309}
+
+    /* right column (form) */
+    .panel{background:linear-gradient(180deg,#ffffff,#fbfdff);padding:18px;border-radius:12px;border:1px solid #eef2f7}
+    label{display:block;font-weight:700;margin-top:10px;color:#0f1724}
+    input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef6;margin-top:6px;font-size:15px;background:#fff;color:#06202a}
+    .submit-row{display:flex;gap:10px;margin-top:14px;align-items:center}
+    .submit-btn{flex:1;padding:12px;border-radius:10px;border:0;background:linear-gradient(90deg,#0f1724,#203a43);color:#fff;font-weight:800;cursor:pointer}
+    .whatsapp-hint{font-size:13px;color:#334155}
+
+    /* success toast */
+    .toast{display:none;margin-top:12px;padding:12px;border-radius:10px;background:linear-gradient(90deg,#ecfdf5,#bbf7d0);color:#065f46;font-weight:700;border:1px solid #bbf7d0}
+
+    /* footer */
+    footer{max-width:980px;margin:30px auto 50px;padding:0 20px;text-align:center;color:#475569;font-size:14px}
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero" role="banner">
+    <div class="hero-gradient" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="profile" aria-hidden="true">
+        <!-- replace uzair.jpg with your profile image filename (uzair.jpg) -->
+        <img src="uzair.jpg" alt="Uzair Mansuri">
+      </div>
+
+      <div style="height:14px"></div> <!-- spacing under profile -->
+
+      <div class="title">
+        <span class="typing animate">✨ Learn with Uzair Mansuri ✨</span>
+      </div>
+
+      <p class="subtitle">Practical, project-based training in Frontend & Programming Logic — portfolio ready in one month. Small batches, certificate on completion.</p>
+
+      <div class="cta-row" role="navigation" aria-label="Primary actions">
+        <button class="btn" onclick="document.getElementById('registration').scrollIntoView({behavior:'smooth'})">Register Now</button>
+        <button class="btn secondary" onclick="window.open('https://wa.me/918866834316?text=Hi%20Uzair,%20I%20need%20course%20details','_blank')">WhatsApp Enquiry</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WRAPPER -->
+  <main class="wrapper" role="main">
+    <div class="card" aria-live="polite">
+      <div class="card-grid">
+        <!-- LEFT: Info, features, fees -->
+        <div class="info">
+          <h2>What you get</h2>
+          <p class="lead">Hands-on mentorship, real projects, clean code practices and interview-ready skills. Choose a course or take the full package for best value.</p>
+
+          <div class="features" aria-hidden="true">
+            <div class="feature">✅ HTML, CSS, JavaScript</div>
+            <div class="feature">✅ Responsive Design</div>
+            <div class="feature">✅ C, C++, Java, Python</div>
+            <div class="feature">✅ AI Basics & Problem Solving</div>
+          </div>
+
+          <div class="fees-box" aria-hidden="true">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div style="font-weight:800;color:#0f1724">Course Fees (INR)</div>
+                <div style="color:#64748b;font-size:13px">Affordable monthly packages</div>
+              </div>
+            </div>
+
+            <div class="fees-row"><div>Frontend Development</div><div class="fees-amount">₹4,999</div></div>
+            <div class="fees-row"><div>Logic & Programming</div><div class="fees-amount">₹3,499</div></div>
+            <div class="fees-row" style="border-top:1px dashed #eef2f7;padding-top:10px"><div><strong>Full Package</strong></div><div class="fees-amount"><strong>₹7,499</strong></div></div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Registration panel -->
+        <aside class="panel" id="registration" aria-label="Registration form">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-weight:800;color:#06202a">Register — Next Batch</div>
+            <div style="font-size:13px;color:#64748b">Limited seats • 4:00 PM main batch</div>
+          </div>
+
+          <form id="regForm" style="margin-top:12px" onsubmit="handleSubmit(event)">
+            <label for="fullname">Full name</label>
+            <input id="fullname" name="fullname" type="text" placeholder="Your name" required />
+
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" placeholder="8866834316" inputmode="tel" required />
+
+            <label for="email">Email (optional)</label>
+            <input id="email" name="email" type="email" placeholder="email@example.com" />
+
+            <label for="course">Course</label>
+            <select id="course" name="course" required>
+              <option value="">-- Choose --</option>
+              <option value="Frontend (HTML,CSS,JS)">Frontend (₹4,999)</option>
+              <option value="Logic & Programming">Logic & Programming (₹3,499)</option>
+              <option value="Full Package">Full Package (₹7,499)</option>
+            </select>
+
+            <label for="batch">Batch timing</label>
+            <select id="batch" name="batch" required>
+              <option value="">-- Select --</option>
+              <option value="4:00 PM (Main Batch)">4:00 PM (Main Batch)</option>
+              <option value="6:00 PM">6:00 PM</option>
+              <option value="8:00 PM">8:00 PM</option>
+            </select>
+
+            <div class="submit-row">
+              <button class="submit-btn" type="submit">🚀 Send Enquiry to WhatsApp</button>
+            </div>
+
+            <div class="whatsapp-hint" style="margin-top:8px">On submit, WhatsApp will open with pre-filled enquiry. If it doesn't, copy the message from fallback.</div>
+
+            <div id="toast" class="toast" role="status" aria-live="polite">Registration prepared — opening WhatsApp...</div>
+          </form>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    © <span id="year"></span> Uzair Mansuri • All rights reserved
+  </footer>
+
+  <!-- JS: form -> WhatsApp + fallback -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // normalize phone: basic handling for India numbers
+    function normalizePhone(p){
+      if(!p) return p;
+      const digits = p.replace(/\D/g,'');
+      if(digits.length === 10) return '91' + digits;
+      if(digits.length === 11 && digits.startsWith('0')) return '91' + digits.slice(1);
+      if(digits.length > 10 && digits.startsWith('91')) return digits;
+      return digits;
+    }
+
+    function showToast(msg){
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(()=> t.style.display = 'none', 3500);
+    }
+
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('fullname').value.trim();
+      const phoneRaw = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const course = document.getElementById('course').value;
+      const batch = document.getElementById('batch').value;
+
+      if(!name || !phoneRaw || !course || !batch){
+        alert('Please fill name, phone, course and batch.');
+        return;
+      }
+
+      const normalized = normalizePhone(phoneRaw) || phoneRaw;
+      const timestamp = new Date().toLocaleString();
+
+      // Create nicely formatted message (URL encoded with newlines)
+      const lines = [
+        "🔔 *New Course Enquiry*",
+        `*Name:* ${name}`,
+        `*Phone:* ${phoneRaw}`,
+        `*Phone (norm):* ${normalized}`,
+        email ? `*Email:* ${email}` : "",
+        `*Course:* ${course}`,
+        `*Batch:* ${batch}`,
+        `*Time:* ${timestamp}`,
+        `*Source:* Website Registration`
+      ].filter(Boolean);
+
+      const encoded = encodeURIComponent(lines.join("\n"));
+
+      // Replace with your number (country code + number) without +
+      const WA_NUMBER = "918866834316"; // <- change if needed
+
+      const waUrl = `https://wa.me/${WA_NUMBER}?text=${encoded}`;
+
+      // Try to open WhatsApp, show toast
+      showToast('Registration prepared — opening WhatsApp...');
+      const newWin = window.open(waUrl, '_blank');
+
+      // If popup blocked or didn't open, show fallback (copy message)
+      setTimeout(()=> {
+        if(!newWin || newWin.closed === true){
+          // prepare fallback modal (simple prompt copy)
+          const plain = lines.join("\n");
+          // try copy to clipboard
+          navigator.clipboard?.writeText(plain).then(()=> {
+            alert('WhatsApp did not open automatically. Message copied to clipboard — open WhatsApp and paste to send.');
+          }).catch(()=> {
+            // fallback prompt to allow manual copy
+            window.prompt('Copy this message and send on WhatsApp:', plain);
+          });
+        } else {
+          // success: optionally clear form and show success
+          document.getElementById('regForm').reset();
+        }
+      }, 900);
+    }
+
+    // attach handler
+    document.getElementById('regForm').addEventListener('submit', handleSubmit);
+  </script>
+</body>
+</html>
